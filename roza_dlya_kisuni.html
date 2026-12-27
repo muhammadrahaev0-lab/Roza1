@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080008">
+<title>Для тебя 🌹</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050305;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden}
+.scene{position:relative;width:min(100vw,720px);height:min(100svh,900px);min-height:620px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#290018 0,#10000c 38%,#030203 76%)}
+.glow{position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:#ed006b;filter:blur(100px);opacity:.13;animation:pulse 4s ease-in-out infinite}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;background:radial-gradient(ellipse at center,#230018 0,#080408 70%);transition:opacity 1s,visibility 1s}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro p{margin:0;color:#f7dce9;font-size:clamp(22px,5vw,34px);text-align:center;text-shadow:0 0 18px #ff2b91}
+.intro small{color:#c98ba9;letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif}
+.open{border:1px solid #ff5aa7;color:white;background:linear-gradient(135deg,#a60050,#ed176e);border-radius:18px;padding:17px 54px;font-size:20px;letter-spacing:2px;box-shadow:0 0 25px #e6006877, inset 0 0 15px #ff9bc455;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.open:active{transform:scale(.96)}
+.content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.9);transition:opacity 1.2s,transform 1.2s}
+.content.show{opacity:1;transform:scale(1)}
+.rose-wrap{width:min(88vw,570px);aspect-ratio:1;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #ed006b66)}
+.rose{width:100%;height:100%;overflow:visible}
+.petal{transform-box:fill-box;transform-origin:center;animation:sway 4.5s ease-in-out infinite alternate}
+.petal:nth-child(2n){animation-delay:-1.2s}
+.petal:nth-child(3n){animation-delay:-2.3s}
+.rose-core{animation:heartbeat 3.1s ease-in-out infinite;transform-origin:center}
+.lettering{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);width:88%;text-align:center;color:#fff0f8;font-size:clamp(22px,5.2vw,42px);line-height:1.28;text-shadow:0 0 5px #fff,0 0 13px #ff1689,0 0 30px #ff1689;animation:textglow 2.8s ease-in-out infinite}
+.lettering span{display:block}
+.heart{font-family:Arial,sans-serif;color:#ff7db8;font-size:clamp(30px,7vw,52px);display:block;margin-top:3px;text-shadow:0 0 16px #ff1689;animation:heartbeat 2s infinite}
+.caption{color:#eeb6d0;font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;opacity:.7}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.12)}}
+@keyframes sway{from{transform:rotate(-2deg) scale(.99)}to{transform:rotate(2deg) scale(1.02)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}24%{transform:scale(1)}36%{transform:scale(1.025)}}
+@keyframes textglow{50%{filter:brightness(1.35)}}
+@media(max-height:700px){.scene{min-height:560px}.rose-wrap{width:min(76vw,460px)}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="glow"></div>
+  <canvas id="stars"></canvas>
+  <section class="intro" id="intro">
+    <small>маленький сюрприз</small>
+    <p>Смотри, что есть для тебя 🌸</p>
+    <button class="open" id="open">ОТКРЫТЬ</button>
+  </section>
+  <section class="content" id="content" aria-label="Анимированная роза">
+    <div class="rose-wrap">
+      <svg class="rose" viewBox="0 0 600 600" role="img" aria-label="Большая красно-розовая светящаяся роза">
+        <defs>
+          <radialGradient id="pink"><stop stop-color="#ffb4d9"/><stop offset=".42" stop-color="#ff398e"/><stop offset="1" stop-color="#79002f"/></radialGradient>
+          <radialGradient id="deep"><stop stop-color="#ff5ba6"/><stop offset=".65" stop-color="#c00055"/><stop offset="1" stop-color="#3a001d"/></radialGradient>
+          <filter id="shine"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#ffd2e7" opacity=".68"/></pattern>
+        </defs>
+        <g filter="url(#shine)" stroke="#ff3d91" stroke-width="3">
+          <path d="M300 480 C280 390 270 315 300 230 C330 315 320 390 300 480" fill="#087c3d" stroke="#35c86b" stroke-width="5"/>
+          <path d="M298 410 C220 350 170 390 150 450 C220 455 270 440 298 410" fill="#087b3e" stroke="#35c86b" stroke-width="4"/>
+          <path d="M304 385 C375 320 430 350 458 410 C390 425 335 420 304 385" fill="#087b3e" stroke="#35c86b" stroke-width="4"/>
+          <g class="petal">
+            <path d="M300 315 C155 310 90 225 145 130 C185 62 275 88 300 170 C325 88 415 62 455 130 C510 225 445 310 300 315Z" fill="url(#deep)"/>
+          </g>
+          <g class="petal">
+            <path d="M300 330 C190 390 90 325 120 225 C145 145 235 150 300 225 C365 150 455 145 480 225 C510 325 410 390 300 330Z" fill="url(#pink)"/>
+          </g>
+          <g class="petal">
+            <path d="M300 345 C205 430 120 390 160 300 C190 235 255 245 300 290 C345 245 410 235 440 300 C480 390 395 430 300 345Z" fill="url(#deep)"/>
+          </g>
+          <g class="petal">
+            <path d="M300 350 C220 365 205 300 250 260 C275 238 290 255 300 280 C310 255 325 238 350 260 C395 300 380 365 300 350Z" fill="url(#pink)"/>
+          </g>
+          <g class="rose-core">
+            <path d="M300 330 C260 315 260 275 290 260 C315 247 345 270 330 295 C320 312 300 308 294 293 C286 278 305 269 315 280" fill="none" stroke="#ffd0e5" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <path d="M300 315 C155 310 90 225 145 130 C185 62 275 88 300 170 C325 88 415 62 455 130 C510 225 445 310 300 315Z" fill="url(#dots)" opacity=".5"/>
+          <path d="M300 330 C190 390 90 325 120 225 C145 145 235 150 300 225 C365 150 455 145 480 225 C510 325 410 390 300 330Z" fill="url(#dots)" opacity=".38"/>
+        </g>
+        <g fill="#ff9ac7" filter="url(#shine)">
+          <circle cx="177" cy="166" r="4"/><circle cx="420" cy="180" r="4"/><circle cx="235" cy="105" r="3"/><circle cx="365" cy="105" r="3"/>
+          <circle cx="115" cy="275" r="3"/><circle cx="480" cy="275" r="3"/><circle cx="300" cy="70" r="4"/>
+        </g>
+      </svg>
+      <div class="lettering"><span>Я люблю</span><span>свою</span><span>кисуню</span><b class="heart">♡</b></div>
+    </div>
+    <div class="caption">с любовью 🌹</div>
+  </section>
+</main>
+<script>
+const intro=document.getElementById('intro'), content=document.getElementById('content');
+document.getElementById('open').addEventListener('click',()=>{intro.classList.add('hide');content.classList.add('show')});
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let w,h,dpr,particles=[];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){p.a+=p.s;if(p.a>1||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,105,173,${p.a})`;ctx.shadowBlur=12;ctx.shadowColor='#ff1689';ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
